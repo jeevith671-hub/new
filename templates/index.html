@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Interview Analyzer</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    #312e81,
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 90%,
+                    #701a75,
+                    transparent 30%
+                ),
+                #020617;
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 25px 0;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .status {
+            color: #86efac;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 10px 45px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 9px 18px;
+
+            border-radius: 30px;
+
+            border: 1px solid #38bdf8;
+
+            background: rgba(56,189,248,.08);
+
+            color: #67e8f9;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 72px);
+
+            margin: 25px 0 15px;
+        }
+
+        h1 span {
+            display: block;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #a78bfa,
+                    #f472b6
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 18px;
+        }
+
+        .card {
+            background: rgba(15,23,42,.86);
+
+            border:
+                1px solid
+                rgba(148,163,184,.2);
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0,0,0,.4);
+
+            backdrop-filter: blur(15px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 20px;
+
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #cbd5e1;
+
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid
+                #475569;
+
+            background: #020617;
+
+            color: white;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #38bdf8;
+
+            box-shadow:
+                0 0 20px
+                rgba(56,189,248,.15);
+        }
+
+        textarea {
+
+            min-height: 160px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+        button {
+
+            border: none;
+
+            border-radius: 12px;
+
+            padding: 14px 25px;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            transition: .25s;
+        }
+
+        button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(124,58,237,.4);
+        }
+
+        .question-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .question-label {
+
+            color: #38bdf8;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+        }
+
+        .counter {
+
+            color: #67e8f9;
+
+            font-weight: bold;
+        }
+
+        .progress {
+
+            height: 7px;
+
+            background: #1e293b;
+
+            border-radius: 10px;
+
+            margin: 25px 0;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+
+            height: 100%;
+
+            width: 20%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #8b5cf6,
+                    #ec4899
+                );
+
+            transition: .4s;
+        }
+
+        .voice {
+
+            text-align: center;
+
+            margin: 28px 0;
+        }
+
+        .mic {
+
+            width: 90px;
+
+            height: 90px;
+
+            border-radius: 50%;
+
+            padding: 0;
+
+            font-size: 35px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #334155,
+                    #0f172a
+                );
+        }
+
+        .mic.recording {
+
+            background: #dc2626;
+
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            50% {
+
+                box-shadow:
+                    0 0 0 20px
+                    rgba(239,68,68,.08);
+
+            }
+        }
+
+        #voiceStatus {
+
+            color: #94a3b8;
+
+            margin-top: 15px;
+        }
+
+        .feedback {
+
+            margin-top: 20px;
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(56,189,248,.1);
+
+            border:
+                1px solid
+                rgba(56,189,248,.2);
+
+            color: #e0f2fe;
+        }
+
+        .resume-info {
+
+            color: #94a3b8;
+
+            line-height: 1.6;
+
+            margin-bottom: 20px;
+        }
+
+        .resume-result {
+
+            margin-top: 25px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(2,6,23,.7);
+
+            border:
+                1px solid
+                #334155;
+        }
+
+        .resume-score {
+
+            font-size: 55px;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #a78bfa,
+                    #f472b6
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .skill {
+
+            display: inline-block;
+
+            padding: 7px 12px;
+
+            margin: 5px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(56,189,248,.1);
+
+            border:
+                1px solid
+                rgba(56,189,248,.3);
+
+            color: #67e8f9;
+
+            font-size: 13px;
+        }
+
+        .result {
+
+            text-align: center;
+
+            padding: 60px 30px;
+        }
+
+        .result h2 {
+
+            font-size: 35px;
+        }
+
+        .final-score {
+
+            font-size: 75px;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #a78bfa,
+                    #f472b6
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            margin: 25px;
+        }
+
+        footer {
+
+            text-align: center;
+
+            padding: 35px;
+
+            color: #64748b;
+        }
+
+        .hidden {
+
+            display: none !important;
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 10px;
+
+                align-items: flex-start;
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+
+                padding: 25px 20px;
+            }
+
+            .question-header {
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>AI</span> Career Analyzer
+    </div>
+
+    <div class="status">
+        ● System Ready
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="hero">
+
+    <div class="badge">
+        AI POWERED CAREER PLATFORM
+    </div>
+
+    <h1>
+        Voice Interview
+        <span>& Resume Analyzer</span>
+    </h1>
+
+    <p>
+        Practice interviews and evaluate your resume
+        in one professional platform.
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+     INTERVIEW START
+====================================================== -->
+
+<section id="startCard" class="card">
+
+    <h2>🎤 Start AI Interview</h2>
+
+    <p>
+        Select your career role and begin a
+        five-question interview.
+    </p>
+
+    <div class="form-grid">
+
+        <div>
+
+            <label>Your Name</label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="Enter your name">
+
+        </div>
+
+
+        <div>
+
+            <label>Interview Role</label>
+
+            <select id="role">
+
+                <option>Data Analyst</option>
+
+                <option>Data Scientist</option>
+
+                <option>Software Developer</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <button onclick="startInterview()">
+
+        Start Interview →
+
+    </button>
+
+</section>
+
+
+<!-- =====================================================
+     INTERVIEW
+====================================================== -->
+
+<section
+    id="interviewCard"
+    class="card hidden">
+
+
+    <div class="question-header">
+
+        <div>
+
+            <div class="question-label">
+                INTERVIEW QUESTION
+            </div>
+
+            <h2 id="question">
+                Question
+            </h2>
+
+        </div>
+
+
+        <div class="counter">
+
+            <span id="questionNumber">
+                1
+            </span>
+
+            / 5
+
+        </div>
+
+    </div>
+
+
+    <div class="progress">
+
+        <div
+            id="progressBar"
+            class="progress-bar">
+        </div>
+
+    </div>
+
+
+    <label>Your Answer</label>
+
+    <textarea
+        id="answer"
+        placeholder="Your voice answer will appear here..."
+        readonly>
+    </textarea>
+
+
+    <div class="voice">
+
+        <button
+            id="micButton"
+            class="mic"
+            onclick="startVoice()">
+
+            🎙️
+
+        </button>
+
+        <p id="voiceStatus">
+
+            Click the microphone and speak.
+
+        </p>
+
+    </div>
+
+
+    <button onclick="submitAnswer()">
+
+        ✨ Submit Answer
+
+    </button>
+
+
+    <div
+        id="feedback"
+        class="feedback hidden">
+    </div>
+
+
+</section>
+
+
+<!-- =====================================================
+     RESUME
+====================================================== -->
+
+<section class="card">
+
+    <h2>📄 AI Resume Analyzer</h2>
+
+    <p class="resume-info">
+
+        Upload your PDF or DOCX resume.
+        The system checks important sections,
+        technical skills, projects and resume length.
+
+    </p>
+
+
+    <input
+        id="resumeFile"
+        type="file"
+        accept=".pdf,.docx">
+
+
+    <br><br>
+
+
+    <button onclick="analyzeResume()">
+
+        🔍 Analyze Resume
+
+    </button>
+
+
+    <div
+        id="resumeResult"
+        class="resume-result hidden">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL RESULT
+====================================================== -->
+
+<section
+    id="resultCard"
+    class="card result hidden">
+
+    <h2>
+        🎉 Interview Completed!
+    </h2>
+
+    <p>
+        Thank you for completing the interview.
+    </p>
+
+
+    <div class="final-score">
+
+        <span id="finalScore">
+            0
+        </span>
+
+        /10
+
+    </div>
+
+
+    <p id="finalMessage"></p>
+
+
+    <br>
+
+
+    <button onclick="location.reload()">
+
+        Start New Interview
+
+    </button>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+    AI Career Analyzer
+    • Python • Flask • Speech Recognition
+
+</footer>
+
+
+<script>
+
+
+// ========================================================
+// VARIABLES
+// ========================================================
+
+let role = "";
+
+let questions = [];
+
+let currentQuestion = 0;
+
+let totalScore = 0;
+
+
+// ========================================================
+// START INTERVIEW
+// ========================================================
+
+async function startInterview() {
+
+    const name =
+        document
+        .getElementById("name")
+        .value
+        .trim();
+
+
+    role =
+        document
+        .getElementById("role")
+        .value;
+
+
+    if (!name) {
+
+        alert("Please enter your name.");
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/questions?role=" +
+                encodeURIComponent(role)
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Could not load questions."
+            );
+        }
+
+
+        const data =
+            await response.json();
+
+
+        questions =
+            data.questions;
+
+
+        currentQuestion = 0;
+
+        totalScore = 0;
+
+
+        document
+            .getElementById("startCard")
+            .classList
+            .add("hidden");
+
+
+        document
+            .getElementById("interviewCard")
+            .classList
+            .remove("hidden");
+
+
+        showQuestion();
+
+    }
+
+    catch (error) {
+
+        alert(
+            "Could not start interview. Please try again."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+// ========================================================
+// SHOW QUESTION
+// ========================================================
+
+function showQuestion() {
+
+    document
+        .getElementById("question")
+        .textContent =
+        questions[currentQuestion];
+
+
+    document
+        .getElementById("questionNumber")
+        .textContent =
+        currentQuestion + 1;
+
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+        ((currentQuestion + 1) / 5 * 100)
+        + "%";
+
+
+    document
+        .getElementById("answer")
+        .value = "";
+
+
+    document
+        .getElementById("feedback")
+        .classList
+        .add("hidden");
+
+
+    document
+        .getElementById("voiceStatus")
+        .textContent =
+        "Click the microphone and speak.";
+
+}
+
+
+// ========================================================
+// VOICE RECOGNITION
+// ========================================================
+
+function startVoice() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if (!SpeechRecognition) {
+
+        alert(
+            "Speech recognition is not supported. Please use Google Chrome."
+        );
+
+        return;
+    }
+
+
+    const recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang = "en-US";
+
+    recognition.continuous = false;
+
+    recognition.interimResults = false;
+
+
+    const mic =
+        document.getElementById(
+            "micButton"
+        );
+
+
+    const status =
+        document.getElementById(
+            "voiceStatus"
+        );
+
+
+    mic.classList.add("recording");
+
+
+    status.textContent =
+        "🔴 Listening... Speak now.";
+
+
+    recognition.start();
+
+
+    recognition.onresult =
+        function(event) {
+
+            const text =
+                event
+                .results[0][0]
+                .transcript
+                .trim();
+
+
+            document
+                .getElementById("answer")
+                .value = text;
+
+
+            status.textContent =
+                "✓ Voice captured successfully.";
+
+
+            mic.classList
+                .remove("recording");
+
+        };
+
+
+    recognition.onerror =
+        function(event) {
+
+            console.log(
+                "Speech error:",
+                event.error
+            );
+
+
+            status.textContent =
+                "Could not understand the voice. Try again.";
+
+
+            mic.classList
+                .remove("recording");
+
+        };
+
+
+    recognition.onend =
+        function() {
+
+            mic.classList
+                .remove("recording");
+
+        };
+
+}
+
+
+// ========================================================
+// SUBMIT ANSWER
+// ========================================================
+
+async function submitAnswer() {
+
+    const answer =
+        document
+        .getElementById("answer")
+        .value
+        .trim();
+
+
+    if (!answer) {
+
+        alert(
+            "Please answer using the microphone."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/analyze",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        role: role,
+
+                        question_index:
+                            currentQuestion,
+
+                        answer: answer
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        totalScore +=
+            Number(data.score);
+
+
+        const feedback =
+            document.getElementById(
+                "feedback"
+            );
+
+
+        feedback.textContent =
+            data.message;
+
+
+        feedback.classList
+            .remove("hidden");
+
+
+        setTimeout(
+            nextQuestion,
+            1500
+        );
+
+    }
+
+    catch (error) {
+
+        alert(
+            "Could not analyze the answer."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+// ========================================================
+// NEXT QUESTION
+// ========================================================
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (currentQuestion >= 5) {
+
+        finishInterview();
+
+        return;
+    }
+
+
+    showQuestion();
+
+}
+
+
+// ========================================================
+// FINISH INTERVIEW
+// ========================================================
+
+function finishInterview() {
+
+    document
+        .getElementById("interviewCard")
+        .classList
+        .add("hidden");
+
+
+    document
+        .getElementById("resultCard")
+        .classList
+        .remove("hidden");
+
+
+    document
+        .getElementById("finalScore")
+        .textContent =
+        totalScore;
+
+
+    const message =
+        document.getElementById(
+            "finalMessage"
+        );
+
+
+    if (totalScore >= 8) {
+
+        message.textContent =
+            "Excellent performance! 🌟";
+
+    }
+
+    else if (totalScore >= 5) {
+
+        message.textContent =
+            "Good performance! Keep improving. 👍";
+
+    }
+
+    else {
+
+        message.textContent =
+            "Keep practicing and try again. 💪";
+
+    }
+
+}
+
+
+// ========================================================
+// RESUME ANALYZER
+// ========================================================
+
+async function analyzeResume() {
+
+    const file =
+        document
+        .getElementById("resumeFile")
+        .files[0];
+
+
+    if (!file) {
+
+        alert(
+            "Please select a PDF or DOCX resume."
+        );
+
+        return;
+    }
+
+
+    const fileName =
+        file.name.toLowerCase();
+
+
+    if (
+        !fileName.endsWith(".pdf") &&
+        !fileName.endsWith(".docx")
+    ) {
+
+        alert(
+            "Only PDF and DOCX files are supported."
+        );
+
+        return;
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "resume",
+        file
+    );
+
+
+    const result =
+        document.getElementById(
+            "resumeResult"
+        );
+
+
+    result.classList
+        .remove("hidden");
+
+
+    result.innerHTML =
+        "<p>⏳ Analyzing resume...</p>";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/resume",
+                {
+
+                    method: "POST",
+
+                    body: formData
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok || data.error) {
+
+            result.innerHTML =
+                `<p>❌ ${data.error || "Resume analysis failed."}</p>`;
+
+            return;
+        }
+
+
+        let skillsHTML = "";
+
+
+        if (data.skills.length > 0) {
+
+            data.skills.forEach(
+                function(skill) {
+
+                    skillsHTML +=
+                        `<span class="skill">
+                            ${skill}
+                        </span>`;
+
+                }
+            );
+
+        }
+
+        else {
+
+            skillsHTML =
+                "<p>No common technical skills detected.</p>";
+
+        }
+
+
+        let sectionsHTML = "";
+
+
+        if (data.sections.length > 0) {
+
+            sectionsHTML =
+                data.sections.join(", ");
+
+        }
+
+        else {
+
+            sectionsHTML =
+                "No major sections detected.";
+
+        }
+
+
+        result.innerHTML = `
+
+            <h3>Resume Performance</h3>
+
+            <div class="resume-score">
+                ${data.score}%
+            </div>
+
+            <p>
+                ${data.message}
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>Resume Word Count:</strong>
+                ${data.word_count}
+            </p>
+
+            <p>
+                <strong>Sections Detected:</strong>
+                ${sectionsHTML}
+            </p>
+
+            <p>
+                <strong>Skills Detected:</strong>
+            </p>
+
+            <div>
+                ${skillsHTML}
+            </div>
+
+        `;
+
+    }
+
+    catch (error) {
+
+        result.innerHTML =
+            "<p>❌ Server error. Please try again.</p>";
+
+        console.error(error);
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
